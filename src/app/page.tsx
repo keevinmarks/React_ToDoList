@@ -1,103 +1,138 @@
-import Image from "next/image";
+"use client"
+import { allowedNodeEnvironmentFlags } from "process";
+import { ChangeEvent, useState } from "react";
 
-export default function Home() {
-  return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+import { TodoItem } from "@/Components/TodoItem";
+import { PropsItem } from "@/Types/Types";
+let id = 0;
+const Page = () => {
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+  /*const [inputName, setInputName] = useState("");
+
+  const HandleButton = () => {
+    alert(inputName);
+  }
+
+  return(
+    <div className="flex flex-col gap-3 justify-center items-center h-screen w-screen">
+      <button onClick={HandleButton} className="p-3 bg-sky-600 rounded-xl cursor-pointer">Mostrar value do input</button>
+      <div>Seu nome é {inputName}</div>
+      <input type="text" onChange={e => setInputName(e.target.value)} value={inputName} className="text-black p-3 border-2 bg-white rounded-xl"/>
     </div>
-  );
+  )
+
+  const [count, setCount] = useState(0);
+  const HandleButton = () => {
+    setCount(c => c + 2);
+    //Pegar o valor atualizado que está na fila de espera
+    setCount(c => c + 2);
+    setCount(c => c + 2);
+  }
+  
+  return (
+    <div className="flex flex-col gap-3 justify-center items-center h-screen w-screen">
+      <button onClick={HandleButton} className="p-3 bg-sky-600 rounded-xl cursor-pointer">Somar 2</button>
+      <div>Contagem {count}</div>
+       
+    </div>
+  )
+
+  type Person = {
+    name?:string;
+    lastName?:string;
+  }
+  const [fullName, setFullName] = useState<Person>({name: "", lastName: ""});
+  const changeName = (e: ChangeEvent<HTMLInputElement>) => {
+    //...objeto: Clona um objeto e permite alterar uma propriedade específica.
+    setFullName({...fullName, name: e.target.value});
+  }
+  const changeLastName = (e: ChangeEvent<HTMLInputElement>) => {
+    //...objeto: Clona um objeto e permite alterar uma propriedade específica.
+    setFullName({...fullName, lastName: e.target.value});
+  }
+  const clearLastName = () => {
+    setFullName({...fullName, lastName: ""});
+  }
+  return (
+    <div className="flex flex-col gap-3 justify-center items-center h-screen w-screen">
+      <input value={fullName.name} onChange={changeName} type="text" className="text-black border-2 bg-white rounded-md placeholder:Nome" />
+      <input value={fullName.lastName} onChange={changeLastName} type="text" className="text-black border-2 bg-white rounded-md placeholder:Sobrenome"/>
+      <button className="bg-sky-500 " onClick={clearLastName}>Limpar último nome</button>
+      <div>Meu nome completo é {fullName.name} {fullName.lastName}</div>
+       
+    </div>
+  )
+
+  const [listItems, setListItems] = useState([<li key={Date.now()}></li>]);
+  const [newTask, setNewTask] = useState("");
+
+  const addNewTask = () => {
+    const newArray = [...listItems, <li key={Date.now()}>{newTask}</li>];
+    console.log(newArray);
+    setListItems(newArray);
+    setNewTask("");
+  }
+
+  return(
+    <div className="w-screen flex items-center justify-center">
+      <div className="">
+        <h1 className="text-center text-4xl">Lista de tarefas</h1>
+        <div className="flex px-3 py-4 bg-gray-600 rounded-t-md gap-4">
+          <input onChange={e => {setNewTask(e.target.value)}} value={newTask} type="text" className="bg-gray-400 rounded-sm text-black placeholder:text-gray-700 px-1" placeholder="Nova tarefa" />
+          <button onClick={addNewTask} className="p-2 bg-gray-800 text-white rounded-md cursor-pointer">Adicionar</button>
+        </div>
+        <ul className="min-h-5 bg-gray-500 rounded-b-md text-white p-2">
+          {listItems}
+        </ul>
+      </div>
+    </div>
+ )*/
+
+
+
+  const  [newTask, setNewTask] = useState("");
+  
+  const addNewTask = () => {
+    if(newTask.trim() === ""){return}
+    setList([...list, {id: id, label: newTask, checked: false, deleteItem, newChecked}]);
+    setNewTask("");
+    id+=1;
+  }
+  const deleteItem = (id:number) => {
+    setList(list.filter(item => item.id !== id ));
+    console.log(list);
+  
+  }
+
+  const newChecked = (id:number) => {
+    const newArray = [...list];
+    for(const item of newArray){
+      if(item.id === id){
+        item.checked = !item.checked
+        break;
+      }
+    }
+    setList(newArray);
+  }
+
+  const [list, setList] = useState<PropsItem[]>([]);
+  return(
+    <div>
+      <div className="w-full flex items-center justify-center overflow-x-hidden">
+        <div className="">
+          <h1 className="text-center text-4xl">Lista de tarefas</h1>
+          <div className="flex px-3 py-4 bg-gray-600 rounded-t-md gap-4">
+            <input value={newTask} onChange={e => setNewTask(e.target.value)} type="text" className="bg-gray-400 rounded-sm text-black placeholder:text-gray-700 px-1" placeholder="Nova tarefa" />
+            <button onClick={addNewTask} className="p-2 bg-gray-800 text-white rounded-md cursor-pointer">Adicionar</button>
+          </div>
+          
+          <ul className="min-h-5 bg-gray-500 rounded-b-md text-white p-2">
+            {list.map(item => <TodoItem key={item.id} id={item.id} label={item.label} checked={item.checked} deleteItem={deleteItem} newChecked={newChecked}/>)}  
+          </ul>
+        </div>
+      </div>
+    </div>
+  )
 }
+
+export default Page;
